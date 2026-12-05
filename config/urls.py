@@ -29,3 +29,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif settings.SERVE_MEDIA:  # 데모 배포: 업로드 사진 서빙 (재배포하면 사라지는 임시 저장소)
+    from django.urls import re_path
+    from django.views.static import serve
+    urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})]

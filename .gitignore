@@ -32,3 +32,4 @@ venv/
 media/
 db.sqlite3
 *.vsix
+staticfiles/
