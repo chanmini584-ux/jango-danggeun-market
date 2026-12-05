@@ -172,6 +172,7 @@ class ProductForm(forms.ModelForm):
             "region": "판매 지역",
             "price": "판매 가격 (경매는 시작가)",
             "negotiable": "네고 가능",
+            "category": "카테고리",
         }
 
     def __init__(self, *args, **kwargs):
