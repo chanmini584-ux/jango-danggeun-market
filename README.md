@@ -37,6 +37,24 @@ powershell -ExecutionPolicy Bypass -File .\start.ps1
 - 관심 등록·취소, 내 관심목록, 내 판매내역
 - 상품별 구매자·판매자 1:1 실시간 채팅, 메시지 DB 저장, 참여자 접근 제한
 - PC·모바일 반응형 화면, 비어 있는 목록·오류·채팅 연결 끊김 안내
+- **경매(기말 추가 기능):** 판매자가 시작가·입찰 단위·기간(3분 시연용/1·3·7일)을 정해 등록, 이웃이 입찰하면 모든 화면에 현재가가 실시간 반영, 마감 시 최고가 입찰자가 낙찰되어 판매자와 채팅방이 자동 생성
+  - 입찰 규칙: 시작가 이상·현재가+입찰 단위 이상, 내 경매·내가 최고가일 땐 입찰 불가, 마감 1분 전 입찰 시 1분 연장
+  - 경매 상품은 낙찰자만 채팅 가능, 입찰이 들어온 경매는 삭제·가격 수정 불가, 다른 입찰자 이름은 첫 글자만 표시
+  - 목록 필터(경매만/일반만), 경매 마감 임박순 정렬, 나의 당근 > 입찰내역
+
+## 경매 시연
+
+```powershell
+.\.venv\Scripts\python.exe manage.py seed_market                    # 일반 상품 32개 + 경매 7개 (재실행해도 중복 없음)
+.\.venv\Scripts\python.exe manage.py seed_market --demo-auction      # 3분 뒤 마감되는 시연용 경매 추가
+.\.venv\Scripts\python.exe manage.py seed_market --refresh-auctions  # 샘플 경매 마감 시각을 지금 기준으로 새로 만들기
+.\.venv\Scripts\python.exe manage.py simulate_bids <상품번호>        # 샘플 이웃들이 번갈아 입찰 (화면 갱신 시연)
+```
+
+1. 회원가입·로그인 → 목록에서 ‘경매만’ 선택 → 경매 상품 열기 → 입찰.
+2. 다른 브라우저(시크릿 창)로 같은 경매를 열어 두면 입찰이 새로고침 없이 반영됩니다.
+3. 마감되면 낙찰 결과가 표시되고 낙찰자에게 ‘낙찰 채팅방 열기’가 나타납니다.
+4. 마감 처리는 누군가 상세·목록·채팅 화면을 열 때(또는 4초 주기 확인) 서버가 수행합니다. 별도 스케줄러는 쓰지 않습니다.
 
 ## 직접 설치와 검증
 
@@ -64,7 +82,8 @@ python -m venv .venv
 
 ## 구성과 설정
 
-- `market/models.py`: Profile, Product, Wishlist, ChatRoom, ChatMessage
+- `market/models.py`: Profile, Product, Wishlist, ChatRoom, ChatMessage, Bid
+- `market/auction.py`: 입찰 규칙·마감/낙찰 처리·실시간 전송
 - `market/views.py`, `forms.py`: 폼 검증과 HTTP 요청 처리
 - `market/consumers.py`, `routing.py`: Channels WebSocket 채팅
 - `templates/market/`: Django 화면 템플릿
@@ -95,6 +114,13 @@ Supabase Storage를 사용하려면 `pip install supabase` 후 SUPABASE_URL과 S
 - 시연 상품 사진은 예시이며 실제 판매 중인 물건이 아닙니다.
 
 ## 변경 이력
+
+### 2026-12-05 · v3.0.0
+- 경매 시스템 추가: `Product` 경매 필드, `Bid` 모델, 입찰·마감·낙찰 규칙(`market/auction.py`), 실시간 현재가(`AuctionConsumer`).
+- 목록·상세·등록 화면에 경매 UI를 기존 디자인 그대로 추가, 입찰내역·경매 필터·마감 임박순 정렬.
+- 시연 데이터 확대(샘플 이웃 7명, 일반 상품 32개, 경매 7개, 입찰·관심·채팅 샘플), `simulate_bids` 시연 명령 추가.
+- 경매 테스트 17개 추가, 전체 29개 통과. 배포·실행 방식(`start.ps1`, SQLite, InMemory 채널 레이어)은 변경 없음.
+- 한계: 서버 프로세스가 둘 이상이면 웹소켓 전달이 공유되지 않아(Redis 필요) 4초 주기 확인으로 보완. 결제·낙찰 취소 처리 없음.
 
 ### 2026-10-29 · v2.1.0
 - Pretendard 가변 폰트와 텍스트 크기·굵기·간격 체계 적용.

@@ -10,7 +10,9 @@ from django.utils import timezone
 from .models import (
     ChatRoom,
     ChatMessage,
+    Product,
 )
+from .auction import group_name
 
 
 class ChatConsumer(
@@ -131,3 +133,26 @@ class ChatConsumer(
             "username": event["username"],
             "created_at": event["created_at"],
         })
+
+
+class AuctionConsumer(JsonWebsocketConsumer):
+    """경매 상세 화면용. 서버가 보내는 현재가 갱신만 받는 읽기 전용 연결이다."""
+
+    def connect(self):
+        self.product_id = self.scope["url_route"]["kwargs"]["product_id"]
+        if not Product.objects.filter(id=self.product_id, sale_type="auction").exists():
+            self.close()
+            return
+        self.group = group_name(self.product_id)
+        async_to_sync(self.channel_layer.group_add)(self.group, self.channel_name)
+        self.accept()
+
+    def disconnect(self, close_code):
+        if hasattr(self, "group"):
+            async_to_sync(self.channel_layer.group_discard)(self.group, self.channel_name)
+
+    def receive_json(self, content, **kwargs):
+        return  # 입찰은 HTTP(POST)로만 받는다.
+
+    def auction_update(self, event):
+        self.send_json(event["payload"])

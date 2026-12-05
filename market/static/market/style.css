@@ -7,3 +7,35 @@ header{max-width:1128px;margin:0 auto;padding:38px 24px 0}.header-inner{display:
 @media(min-width:1300px){.list-panel{padding:22px}.product-grid{gap:29px 19px}}
 @media(max-width:950px){.global-region{width:245px}.discovery-grid,.market-columns{grid-template-columns:minmax(0,1fr) 260px;gap:20px}.category-tile{padding:14px 12px;min-height:90px}.category-tile span{font-size:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-sidebar h2,.section-heading h1{font-size:18px}.detail-grid{gap:25px}}
 @media(max-width:680px){body{font-size:14px}header{padding:22px 18px 0}.header-inner{gap:14px;align-items:flex-start}.brand{font-size:25px;height:47px}.brand>svg{width:25px;height:30px}.global-search{display:block}.global-query{height:47px;padding:0 8px 0 15px}.global-query input{font-size:14px}.global-query button .icon{width:20px;height:20px}.global-region{height:32px;width:auto;background:none;padding:8px 0 0 5px;gap:5px}.global-region>.icon{width:14px;height:14px}.global-region input{font-size:12px}.utility-bar{margin:13px 0 21px;font-size:12px}.utility-bar nav{gap:18px}.account{font-size:11px;gap:12px}.container{padding:0 16px 35px}.discovery-grid{grid-template-columns:1fr;margin-bottom:25px}.category-grid{gap:8px}.category-tile{min-height:79px;padding:12px;border-radius:14px;gap:11px}.category-tile span{font-size:11px;letter-spacing:-.4px}.category-icon{width:21px;height:21px}.my-neighborhood{display:none}.market-columns{grid-template-columns:1fr;gap:24px}.market-sidebar{display:none}.section-heading{margin-bottom:9px;height:30px}.section-heading h1{font-size:17px;gap:7px}.section-heading h1>.icon{width:20px;height:20px}.list-panel{padding:16px 13px;border-radius:19px}.filter-row{gap:6px;padding-bottom:13px;margin-bottom:16px}.filter-row select{padding:7px 16px 7px 6px;font-size:10px;max-width:106px}.available-filter{font-size:10px}.filter-submit{padding:6px 8px;font-size:10px}.filter-reset{font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 13px}.product-card h3{font-size:13px}.price{font-size:14px}.meta{font-size:10px}.card-bottom{font-size:10px;margin-top:6px}.product-image{border-radius:8px}.footer-inner{padding:22px 18px 100px;flex-wrap:wrap;gap:10px}.footer-inner small{width:100%;margin:0}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fffffffa;border-top:1px solid #eceef1;justify-content:space-around;padding:10px 0 max(10px,env(safe-area-inset-bottom))}.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px}.mobile-nav .icon{width:22px;height:22px;stroke-width:1.6}.mobile-nav span{font-size:10px}.detail{margin:0 16px 35px;padding:20px}.detail-grid{grid-template-columns:1fr;gap:22px}.detail h1{font-size:23px}.detail-price{font-size:23px}.form-page,.form-page.wide{margin:0 16px 40px;padding:22px;max-width:none}.form-page h1{font-size:23px}.chat-list{margin:0 16px 40px;padding:22px}.chat-log{height:45vh}.description{font-size:14px}.actions{gap:8px}.actions .primary,.actions .outline{font-size:12px;padding:10px 12px}.chat-row{gap:12px}.chat-row>span{font-size:11px}.chat-row p{font-size:12px}.chat-row h3{font-size:14px}.available-filter input{margin:0}.item-count{font-size:11px}}
+
+/* ---- 경매 ---- */
+.auction-tag{position:absolute;left:8px;top:8px;background:var(--orange);color:#fff;padding:3px 7px;font-size:11px;font-weight:700;border-radius:5px;letter-spacing:-.2px}
+.price-label{font-size:11px;font-weight:500;color:#6a7078;margin-right:5px}
+.auction-time{margin:4px 0 0;font-size:12px;font-weight:700;color:#4d5159;font-variant-numeric:tabular-nums}
+.auction-time.urgent,#countdown.urgent{color:#d92d20}
+.auction-box{border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin:22px 0 6px;background:#fffaf5}
+.auction-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.auction-box .detail-price{margin:4px 0 0}
+.auction-label{display:block;font-size:12px;color:#6a7078}
+.auction-clock{text-align:right}
+.auction-clock strong{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.auction-result{margin:14px 0 0;padding:11px 14px;border-radius:9px;background:#f1f3f5;font-size:14px;font-weight:600}
+.auction-result.top,.auction-result.won{background:#e6f4ea;color:#17613b}
+.auction-result[hidden]{display:none}
+.bid-form{margin-top:16px}
+.bid-form label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.bid-input{display:flex;gap:8px;margin-bottom:10px}
+.bid-input input{flex:1;min-width:0;border:1px solid #d7d9dd;border-radius:9px;padding:11px 12px;font-size:17px;font-weight:700;background:#fff}
+.bid-input .outline{background:#fff;border-color:#d7d9dd}
+.primary.full{width:100%}
+.bid-hint{margin:8px 0 0;font-size:12px;color:#6a7078;text-align:center}
+.bid-msg{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:600}
+.bid-msg.ok{color:#17613b}.bid-msg.bad{color:#d92d20}
+.bid-title{font-size:14px;margin:18px 0 6px}
+.bid-title small{font-weight:500;color:#6a7078;font-size:11px}
+.bid-list{list-style:none;margin:0;padding:0;font-size:14px}
+.bid-list li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #f0f1f3}
+.bid-list small{color:#8b9098;font-size:11px;margin-left:4px}
+.bid-list .empty-bid{color:#8b9098;justify-content:center;font-size:13px}
+.field[hidden]{display:none}
+@media(max-width:680px){.auction-box{padding:16px 14px}.auction-clock strong{font-size:19px}}
